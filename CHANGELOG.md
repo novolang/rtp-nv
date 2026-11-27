@@ -5,6 +5,12 @@ All notable changes to rtp-nv are recorded here. The format is
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
+## 0.1.1
+
+### Changed
+
+- The README program calls `begin` and the first `source_update` without a binding.  The `push_payload_str` call keeps `let _ =` and carries a comment that says the four bytes fit the packet.  No signature of the package changed.
+
 ## 0.1.0
 
 The first release.

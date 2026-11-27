@@ -1,6 +1,6 @@
 [package]
 name        = "rtp-nv"
-version     = "0.1.0"
+version     = "0.1.1"
 description = "RTP and RTCP for novo-lang, RFC 3550: the RTP packet with its CSRC list and the header extensions of RFC 8285, the RTCP sender and receiver reports, source descriptions, BYE and APP, the validity check of Appendix A.2, the receiver's sequence, loss and jitter bookkeeping of Appendix A, the report interval of section 6.3 as a step a caller drives, and the static payload types of RFC 3551. Over buffers the caller owns, with no allocation and no sockets."
 license     = "Apache-2.0"
 stability   = "experimental"

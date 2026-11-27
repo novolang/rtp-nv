@@ -56,12 +56,13 @@ fn main() [io]
     // four bytes of audio.
     var p: rtpwire.RtpPkt = Vec.new()
     var b = rtpwire.builder()
-    let _ = rtpwire.begin(var p, var b, false, 0, 1000, 160, 0xDEADBEEF)
+    rtpwire.begin(var p, var b, false, 0, 1000, 160, 0xDEADBEEF)
+    // The four bytes fit the packet.
     let _ = rtpwire.push_payload_str(var p, var b, "ABCD")
 
     let h = rtpwire.parse(var p)
     var src = rtpstat.source_new(h.ssrc, h.seq - 1, 8000)
-    let _ = rtpstat.source_update(var src, h.seq - 1)
+    rtpstat.source_update(var src, h.seq - 1)
     let counted = rtpstat.source_update(var src, h.seq)
     let r = rtpstat.source_report(var src, 0)
     println("${h.status} ${h.pt} ${h.seq} ${h.payload_len} ${counted} ${r.ext_seq} ${r.lost}")
