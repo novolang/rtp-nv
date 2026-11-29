@@ -5,6 +5,12 @@ All notable changes to rtp-nv are recorded here. The format is
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
+## 0.1.2
+
+### Changed
+
+- Internal: `get_u16` and `get_u32` read the bytes they have checked with `bytes.read_u16_be` and `bytes.read_u32_be`, and `signed32` is `bits.sign_extend(v, 32)`. No signature and no answer changed; the device probe image is 84 bytes smaller. The package requires novo 0.26.3 or later.
+
 ## 0.1.1
 
 ### Changed

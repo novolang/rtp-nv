@@ -197,7 +197,7 @@ fn source_lost(s: RtpSource) -> Int []
 @tier(embedded)
 @no_alloc
 fn signed32(v: Int) -> Int []
-    ((v + 0x80000000) & rtpbytes.U32) - 0x80000000
+    bits.sign_extend(v, 32)
 
 // Convert a time in milliseconds to units of a clock of `clock` Hz.
 //

@@ -52,7 +52,7 @@ pub @tier(embedded)
 fn get_u16(var m: RtpBuf, i: Int) -> Int []
     if i < 0 or i + 2 > m.len()
         return 0
-    (m[i] as Int << 8) | m[i + 1] as Int
+    bytes.read_u16_be(m, i)
 
 // The 32-bit big-endian value at `i`, or 0 when it does not lie inside the
 // buffer.
@@ -61,7 +61,7 @@ pub @tier(embedded)
 fn get_u32(var m: RtpBuf, i: Int) -> Int []
     if i < 0 or i + 4 > m.len()
         return 0
-    (m[i] as Int << 24) | (m[i + 1] as Int << 16) | (m[i + 2] as Int << 8) | m[i + 3] as Int
+    bytes.read_u32_be(m, i)
 
 // Append one byte; only the low eight bits of `v` are written.  Answers
 // false when the buffer is full.
